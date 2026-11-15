@@ -16,6 +16,7 @@ so the same work can be done by different agents and compared on equal terms.
 - Java 25 and Maven 3.9+ (`sdk env` installs the exact versions in `.sdkmanrc`)
 - Docker (local database and Testcontainers)
 - Node.js 20.19+ and the OpenSpec CLI, for the analysis phase
+- GitHub CLI (`gh`), authenticated, to replicate and import tickets
 
 ## Getting started
 
@@ -49,7 +50,9 @@ The build also generates a CycloneDX SBOM in `META-INF/sbom/application.cdx.json
 
 ## Workflow
 
-1. A request is written in `requests/<id>-<slug>.md`.
+1. The user story is an issue in `pipeline-base`. It is replicated to the agent repositories
+   (`scripts/tracker/replicate-ticket.sh`) and imported into `requests/<NNNN>-<slug>.md`
+   (`scripts/tracker/get-ticket.sh`).
 2. Analysis: an agent creates an OpenSpec change (proposal, specs, design, tasks) and the
    Cucumber feature files, tagged `@pending`.
 3. The analysis pull request is reviewed with the [spec gate](docs/gates/spec-gate.md).
